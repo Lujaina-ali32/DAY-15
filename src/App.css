@@ -1,0 +1,217 @@
+/* Base Styles */
+.App {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 2rem;
+  min-height: 100vh;
+  box-sizing: border-box; 
+  transition: background 0.5s ease;
+}
+
+.navbar {
+  background-color: rgba(0,0,0,0.6);
+  color: white;
+  padding: 1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-radius: 0.5rem;
+  backdrop-filter: blur(5px);
+  box-sizing: border-box;
+}
+
+.category-buttons {
+  margin: 1.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.category-buttons button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  background-color: rgba(255,255,255,0.7);
+  transition: transform 0.2s, background-color 0.2s;
+  flex: 1 1 150px; 
+  max-width: 200px;
+  min-width: 120px;
+  box-sizing: border-box;
+}
+
+.category-buttons button.selected {
+  background-color: rgba(255,255,255,1);
+  font-weight: bold;
+}
+
+.category-buttons button:hover {
+  transform: scale(1.05);
+  background-color: rgba(255,255,255,0.9);
+}
+
+.prompt-card {
+  background-color: rgba(255,255,255,0.8);
+  padding: 2rem;
+  border-radius: 1rem;
+  margin: 2rem auto;
+  box-shadow: 0 0 20px rgba(255,255,255,0.6);
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 1;
+  width: 90%; 
+  max-width: 800px; 
+  box-sizing: border-box;
+}
+
+.prompt-card.fade {
+  opacity: 0;
+}
+
+.prompt-card.pop {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(255,255,255,1);
+}
+
+.prompt-card p {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.prompt-card .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.prompt-card .buttons button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+  flex: 1 1 140px;
+  min-width: 120px;
+  box-sizing: border-box;
+}
+
+.prompt-card .buttons button:first-child {
+  background-color: #4f46e5;
+  color: white;
+}
+
+.prompt-card .buttons button:last-child {
+  background-color: #e5e7eb;
+}
+
+.hover-button:hover {
+  transform: scale(1.1);
+  background-color: #6366f1;
+  color: white;
+  box-shadow: 0 0 15px rgba(255,255,255,0.8);
+}
+
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  top: 0;
+  opacity: 0.9;
+  z-index: 9999;
+  animation-name: fall;
+  animation-timing-function: linear;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+@media (max-width: 1024px) {
+  .navbar {
+    font-size: 1.4rem;
+    padding: 0.9rem;
+  }
+
+  .prompt-card {
+    padding: 1.8rem;
+  }
+
+  .prompt-card p {
+    font-size: 1.05rem;
+  }
+
+  .category-buttons button,
+  .prompt-card .buttons button {
+    flex: 1 1 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    font-size: 1.3rem;
+    padding: 0.8rem;
+  }
+
+  .prompt-card {
+    padding: 1.5rem;
+    width: 95%;
+  }
+
+  .prompt-card p {
+    font-size: 1rem;
+  }
+
+  .category-buttons button,
+  .prompt-card .buttons button {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    font-size: 1.1rem;
+    padding: 0.6rem;
+  }
+
+  .prompt-card {
+    padding: 1rem;
+  }
+
+  .prompt-card p {
+    font-size: 0.95rem;
+  }
+
+  .hover-button {
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.App {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.category-buttons {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+
+.prompt-card {
+  width: 90%;
+  max-width: 800px;
+  margin: 2rem auto;
+  box-sizing: border-box;
+}
